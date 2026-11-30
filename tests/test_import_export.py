@@ -107,7 +107,10 @@ def test_csv_import_preview_confirm_and_report(admin_client, admin_user, make_le
     assert admin_client.post(f"{IMPORT_URL}{batch_id}/cancel/").status_code == 409
 
     report = read_csv(admin_client.get(f"{IMPORT_URL}{batch_id}/report/"))
-    assert report[0][-3:] == ["row_number", "result", "errors"]
+    # Columns in template order (JSONB storage does not keep the file's key order).
+    assert report[0] == ["customer_name", "mobile", "service", "location", "next_followup_date",
+                         "row_number", "result", "errors"]
+    assert report[1][:3] == ["", "9123456781", "home-loan"]
     assert len(report) == 1 + 6
 
 

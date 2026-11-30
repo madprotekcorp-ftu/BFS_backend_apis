@@ -147,7 +147,7 @@ def sample_rows():
     today = timezone.localdate().isoformat()
     return [
         ["Ravi Kumar", "9876543210", loan.name if loan else "Home Loan", "Hosur", "25 lakh", "Salaried",
-         "Needs a home loan", today],
+         "Interested in a loan", today],
         ["Meena S", "+91 91234 56780", insurance.slug if insurance else "health-insurance", "Krishnagiri", "",
-         "Business", "Family health cover", ""],
+         "Business", "Wants an insurance quote", ""],
     ]

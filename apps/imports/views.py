@@ -245,7 +245,10 @@ class ImportReportView(APIView):
     def get(self, request, batch_id):
         batch = get_object_or_404(ImportBatch, pk=batch_id)
         first = batch.rows.order_by("row_number").first()
-        columns = list(first.data.keys()) if first else TEMPLATE_COLUMNS
+        # Row data is stored as JSONB, which does not keep key order: put the known columns
+        # back in template order, then any extra columns from the file alphabetically.
+        keys = set(first.data) if first else set(TEMPLATE_COLUMNS)
+        columns = [c for c in TEMPLATE_COLUMNS if c in keys] + sorted(keys - set(TEMPLATE_COLUMNS))
         failed = batch.rows.filter(result__in=[ImportRowResult.INVALID, ImportRowResult.DUPLICATE]).order_by(
             "row_number"
         )

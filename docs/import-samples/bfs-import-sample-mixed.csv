@@ -1,0 +1,12 @@
+Customer Name,Mobile,Service,Location,Loan Amount,Occupation,Message,Next Followup Date
+Import Valid One,9500000201,Home Loan,Hosur,20 lakh,Salaried,From the old Excel sheet,2026-12-05
+Import Valid Two,+91 95000 00202,gold-loan,Salem,,Farmer,,10-12-2026
+Import Valid Three,09500000203,HEALTH INSURANCE,,,,,
+,9500000204,Car Loan,Vellore,,,Missing name,
+Import Bad Mobile,12345,Car Loan,,,,,
+Import Bad Service,9500000206,Crypto Loan,,,,,
+Import Bad Date,9500000207,Car Loan,,,,,31-31-2026
+Import Duplicate In DB,9000000001,Plot Loan,,,,Same mobile as BFS-000002,
+Import Duplicate In File,95000 00201,Home Loan,,,,Same mobile as row 2,
+,,,,,,,
+"Import Comma, Quote ""Test""",9500000211,personal-loan,"Hosur, TN",5 lakh,Business,"Line with, commas",2026-12-10
