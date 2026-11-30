@@ -119,3 +119,17 @@ def test_documents_hidden_with_deleted_lead(admin_client, make_lead):
     assert LeadDocument.objects.filter(pk=document_id).exists()  # kept
     assert admin_client.get(f"/api/admin/documents/{document_id}/download/").status_code == 404
     assert admin_client.get(f"/api/admin/leads/{lead.pk}/documents/").status_code == 404
+
+
+def test_binned_document_of_deleted_lead_is_out_of_reach(admin_client, make_lead):
+    """Bin, then delete the lead: the document leaves the bin list and cannot be restored or purged."""
+    lead = make_lead()
+    document_id = upload(admin_client, lead).json()["data"]["id"]
+    admin_client.delete(f"/api/admin/documents/{document_id}/")
+    assert admin_client.get("/api/admin/documents/bin/").json()["pagination"]["total"] == 1
+
+    admin_client.delete(f"/api/admin/leads/{lead.pk}/")
+    assert admin_client.get("/api/admin/documents/bin/").json()["pagination"]["total"] == 0
+    assert admin_client.post(f"/api/admin/documents/{document_id}/restore/").status_code == 404
+    assert admin_client.delete(f"/api/admin/documents/{document_id}/purge/").status_code == 404
+    assert LeadDocument.objects.filter(pk=document_id).exists()  # record and file kept

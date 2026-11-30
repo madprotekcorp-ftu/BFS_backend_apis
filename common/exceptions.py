@@ -81,6 +81,9 @@ def _build_error(exc):
         return error_body("not_authenticated", "Please log in to continue.")
     if isinstance(exc, exceptions.PermissionDenied):
         if str(exc.detail).startswith("CSRF Failed"):
+            # The client gets a generic message; the exact reason (e.g. an untrusted Origin)
+            # goes to the server log so integration problems can be diagnosed.
+            logger.warning("%s", exc.detail)
             return error_body(
                 "csrf_failed", "Your security token is missing or expired. Refresh the page and try again."
             )
