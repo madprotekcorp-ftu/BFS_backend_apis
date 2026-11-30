@@ -4,7 +4,11 @@ from .base import env
 DEBUG = False
 
 SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Behind Nginx (proxy_pass) Django learns about HTTPS from X-Forwarded-Proto. On cPanel/Passenger
+# Apache serves the app directly and passes HTTPS itself, so set TRUST_X_FORWARDED_PROTO=False there
+# (otherwise a client could send the header).
+if env.bool("TRUST_X_FORWARDED_PROTO", default=True):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=31536000)
